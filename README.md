@@ -383,7 +383,7 @@ Mejoras que introducen los SIG a los Estudios Ambientales:
 </div>
 
 
-## :large_blue_circle:Taller 13. Modelación y análisis de redes vehiculares en ArcGIS
+## :large_blue_circle:Taller 13 - Modelación y análisis de redes vehiculares en ArcGIS
 
 A través de este taller y utilizando la extensión de análisis de redes en ArcGIS podrá representar las principales características de una red vehicular y/o peatonal para determinar rutas óptimas de viaje (en función del tiempo o de la distancia), rutas alternas por interferencias, análisis de proximidad, y áreas de servicio. 
 
