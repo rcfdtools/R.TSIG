@@ -1,6 +1,6 @@
 <div align="center"><img alt="rcfdtools" src="../../file/graph/R.TSIG.svg" height="46px"></div>
 
-# Análisis de potencial energético usando ERA5 Land Monthly
+# Análisis hidro-climatológico ERA5 Land Monthly
 Keywords:  `era5` `ssr` `u10` `v10`
 
 Desde la plataforma [Copernicus](https://www.copernicus.eu/en) del [ECMWF](https://www.ecmwf.int/) y para el límite continental de Colombia en Suramérica: descargue las variables u10, v10 y ssr para el rango de años 1950 a 2024. Cargue y visualice todas las variables en un mapa. Para el límite geográfico definido y para cada variable, obtenga estadísticos zonales mes a mes y genere gráficos detallados agregados mensuales, anuales y decadales pada cada Departamento.  
@@ -26,7 +26,8 @@ Archivos, actividades previas, lecturas y herramientas requeridas para el desarr
 |:------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------|
 | [:toolbox:Herramienta](https://qgis.org/)                                                                   | QGIS 3.44 o superior                                                                                                |
 | [:zap:qgis_basemaps.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_basemaps.py)      | Script en Python para inclusión de mapas base XYZ en QGIS por [opengeos](https://github.com/opengeos/qgis-basemaps) |
-| [:zap:qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_netcdfstat.py)  | Script Python para análisis estadístico de radiación solar, creado por [r.cfdtools](https://github.com/rcfdtools)   |
+| [:zap:qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_netcdfstat.py)  | Script Python para análisis estadístico de radiación solar                                                          |
+| [:zap:qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py)  | Script Python para estimación de índices SPI & SPEI                                                                 |
 | [:man_technologist:Cuenta de usuario _ECMWF Copernicus_](https://cds.climate.copernicus.eu/user/login)      | Cuenta de usuario requerida para descarga de datos satelitales hidro-climatológicos mundiales ERA5                  |  
 | [:round_pushpin:IGAC_Departamento.shp](../../file/data/IGAC/IGAC_Departamento_20251023.zip)                 | Municipios de Colombia obtenidos de https://www.colombiaenmapas.gov.co/                                             |
 | [:round_pushpin:ERA5 Land Colombia.nc](../../file/data/ERA5/)                                               | Datos satelitales hidro-climatológicos mundiales ERA5 de [Copernicus](https://www.copernicus.eu/en)                 |
@@ -135,7 +136,9 @@ Automáticamente, será redirigido a la ventana de solicitudes donde será neces
 <div align="center"><img src="graph/Chrome_Copernicus7.jpg" alt="R.SIGE" width="100%" border="0" /></div>
 
 
-## 3. Visualización y procesamiento
+## 3. Análisis de potencial energético usando ERA5 Land Monthly
+
+## 3.1. Visualización y procesamiento
 
 1. Desde el archivo _/data/ERA5/ERA5_land_monthly_climatological_var_010dd_ssr_uv10_Colombia.nc_, cargue la variable _ssr_ correspondiente a Radiación solar de onda corta. En el panel _Layers_, de clic en el símbolo de interrogación y defina el CRS 4326. 
 
@@ -190,7 +193,7 @@ Podrá observar los siguientes campos de atributos:
 <div align="center"><img src="graph/QGIS_AddDelimitedTextLayer1.jpg" alt="R.SIGE" width="100%" border="0" /></div>
 
 
-## 4. Análisis de resultados
+### 3.2. Análisis de resultados
 
 1. Utilizando la herramienta _Vector analysis / Statistics by categories_, obtenga sumatoria de la radiación solar de cada año. En los campos categóricos incluya `DeCodigo`, `DeNombre`, `Decade`, `Year` y utilice `SSR_mean` como el campo numérico para el cálculo estadístico. Guarde el archivo de resultados como [/table/SSR_stat_year.csv](../../file/table/SSR_stat_year.csv). 
 
@@ -226,6 +229,44 @@ ORDER BY mean ASC;
 <div align="center"><img src="graph/QGIS_DataPlotly1.jpg" alt="R.SIGE" width="100%" border="0" /></div>
 
 > 
+
+
+## 4. Índice estandarizado de precipitación (SPI)
+
+El Índice Estandarizado de Precipitación (SPI) es un indicador climático que mide qué tan seca o húmeda ha sido la lluvia en un lugar durante un período determinado, en comparación con el registro histórico de esa misma zona. Creado por McKee, Doesken y Kleist en 1993, muestra cuántas desviaciones estándar se aleja la precipitación acumulada de su valor normal. Como está normalizado, permite comparar regiones con climas muy distintos y analizar tanto sequías como episodios muy lluviosos.
+
+**¿Cómo se interpreta?**
+
+* Valores cercanos a 0 (entre -1 y +1): Condiciones normales.
+* Valores negativos (por debajo de -1): Déficit de lluvia o sequía. Por ejemplo, un SPI de -2.3 significa que la lluvia estuvo 2.3 desviaciones estándar por debajo del promedio.
+* Valores positivos (por encima de +1): Exceso de lluvia o períodos más húmedos de lo habitual.
+
+**Escalas temporales más comunes**
+
+Se calcula sumando la lluvia en ventanas de tiempo distintas (como 1, 3, 6, 12, 24 o 48 meses) según el recurso que interese evaluar:
+
+* Corto plazo (1 a 3 meses): Refleja la humedad del suelo y la sequía agrícola.
+* Mediano y largo plazo (6 meses o más): Se relaciona con los caudales de los ríos, los embalses y el agua subterránea.
+
+**¿Cómo se calcula?**
+
+Para calcular el SPI en un sitio específico, se sigue este proceso estadístico:
+
+1. Reunir datos históricos: se toma una serie larga de precipitaciones mensuales (idealmente de al menos 20 a 30 años, aunque se prefieren 50 años o más).
+2. Elegir la escala temporal: se acumula la lluvia según la ventana deseada (por ejemplo, totales móviles de 3 o 12 meses).
+3. Ajustar a una distribución de probabilidad: como la lluvia no sigue una curva normal simple (puede haber muchos meses con poca lluvia y algunos muy lluviosos), los datos acumulados se ajustan a una distribución como la gamma o la Pearson Tipo III.
+4. Transformar a una normal estándar: esa probabilidad acumulada se convierte en una distribución normal estándar con media 0 y varianza 1. Ese valor resultante es el SPI.
+
+> Una limitación del SPI es que solo usa datos de lluvia y no incluye la temperatura ni la evapotranspiración. Cuando importa cuánto se evapora el agua con el calor, suele usarse un índice relacionado llamado SPEI.
+
+✏️ Utilizando el script [qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py) y para las subzonas hidrográficas (SZH) del IDEAM, calcule los valores del Índice Estandarizado de Precipitación (SPI) y determine cúal es la subzona con el mayor y menor potencián hídrico para embalsamiento y producción de energía hidroeléctrica. Considere escalas temporales de 6 o más meses.
+
+
+## 5. SPEI
+
+
+
+
 
 ## Referencias
 
