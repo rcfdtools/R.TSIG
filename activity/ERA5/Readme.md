@@ -136,9 +136,10 @@ Automáticamente, será redirigido a la ventana de solicitudes donde será neces
 <div align="center"><img src="graph/Chrome_Copernicus7.jpg" alt="R.SIGE" width="100%" border="0" /></div>
 
 
-## 3. Análisis de potencial energético usando ERA5 Land Monthly
+## 3. Análisis de potencial energético solar usando ERA5 Land Monthly
 
-## 3.1. Visualización y procesamiento
+
+### 3.1. Visualización y procesamiento
 
 1. Desde el archivo _/data/ERA5/ERA5_land_monthly_climatological_var_010dd_ssr_uv10_Colombia.nc_, cargue la variable _ssr_ correspondiente a Radiación solar de onda corta. En el panel _Layers_, de clic en el símbolo de interrogación y defina el CRS 4326. 
 
