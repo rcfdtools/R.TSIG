@@ -22,15 +22,15 @@ Archivos, actividades previas, lecturas y herramientas requeridas para el desarr
 
 <div align="center">
 
-| Requerimiento                                                                                               | Descripción                                                                                                         |
-|:------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------|
-| [:toolbox:Herramienta](https://qgis.org/)                                                                   | QGIS 3.44 o superior                                                                                                |
-| [:zap:qgis_basemaps.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_basemaps.py)      | Script en Python para inclusión de mapas base XYZ en QGIS por [opengeos](https://github.com/opengeos/qgis-basemaps) |
-| [:zap:qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_netcdfstat.py)  | Script Python para análisis estadístico de radiación solar                                                          |
-| [:zap:qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py)  | Script Python para estimación de índices SPI & SPEI                                                                 |
-| [:man_technologist:Cuenta de usuario _ECMWF Copernicus_](https://cds.climate.copernicus.eu/user/login)      | Cuenta de usuario requerida para descarga de datos satelitales hidro-climatológicos mundiales ERA5                  |  
-| [:round_pushpin:IGAC_Departamento.shp](../../file/data/IGAC/IGAC_Departamento_20251023.zip)                 | Municipios de Colombia obtenidos de https://www.colombiaenmapas.gov.co/                                             |
-| [:round_pushpin:ERA5 Land Colombia.nc](../../file/data/ERA5/)                                               | Datos satelitales hidro-climatológicos mundiales ERA5 de [Copernicus](https://www.copernicus.eu/en)                 |
+| Requerimiento                                                                                                   | Descripción                                                                                                         |
+|:----------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------|
+| [:toolbox:Herramienta](https://qgis.org/)                                                                       | QGIS 3.44 o superior                                                                                                |
+| [:zap:qgis_basemaps.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_basemaps.py)          | Script en Python para inclusión de mapas base XYZ en QGIS por [opengeos](https://github.com/opengeos/qgis-basemaps) |
+| [:zap:qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/qgis_netcdfstat.py)      | Script Python para análisis estadístico de radiación solar                                                          |
+| [:zap:qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py) | Script Python para estimación de índices SPI & SPEI                                                                 |
+| [:man_technologist:Cuenta de usuario _ECMWF Copernicus_](https://cds.climate.copernicus.eu/user/login)          | Cuenta de usuario requerida para descarga de datos satelitales hidro-climatológicos mundiales ERA5                  |  
+| [:round_pushpin:IGAC_Departamento.shp](../../file/data/IGAC/IGAC_Departamento_20251023.zip)                     | Municipios de Colombia obtenidos de https://www.colombiaenmapas.gov.co/                                             |
+| [:round_pushpin:ERA5 Land Colombia (NetCDF)](../../file/data/ERA5/)                                             | Datos satelitales hidro-climatológicos mundiales ERA5 de [Copernicus](https://www.copernicus.eu/en)                 |
 
 </div>
 
@@ -232,7 +232,7 @@ ORDER BY mean ASC;
 > 
 
 
-## 4. Índice estandarizado de precipitación (SPI)
+## 4. Índice Estandarizado de Precipitación (SPI)
 
 El Índice Estandarizado de Precipitación (SPI) es un indicador climático que mide qué tan seca o húmeda ha sido la lluvia en un lugar durante un período determinado, en comparación con el registro histórico de esa misma zona. Creado por McKee, Doesken y Kleist en 1993, muestra cuántas desviaciones estándar se aleja la precipitación acumulada de su valor normal. Como está normalizado, permite comparar regiones con climas muy distintos y analizar tanto sequías como episodios muy lluviosos.
 
