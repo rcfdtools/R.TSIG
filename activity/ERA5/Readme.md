@@ -263,7 +263,7 @@ Para calcular el SPI en un sitio específico, se sigue este proceso estadístico
 ✏️ Utilizando el script [qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py) y para las [Subzonas Hidrográficas (SZH) del IDEAM](https://www.datos.gov.co/Ambiente-y-Desarrollo-Sostenible/Zonificaci-n-Hidrogr-fica-Colombia/5kjg-nuda), calcule los valores del Índice Estandarizado de Precipitación (SPI) y determine cúales son la subzonas con el mayor y menor potencial hídrico para embalsamiento y producción de energía hidroeléctrica. Considere escalas temporales de 6 o más meses.
 
 
-## 5. SPEI
+## 5. Índice Estandarizado de Precipitación y Evapotranspiración (SPEI)
 
 El Índice Estandarizado de Precipitación y Evapotranspiración (SPEI) (por sus siglas en inglés, Standardized Precipitation Evapotranspiration Index) es un índice climático y multiescalar utilizado en hidrología para detectar, monitorear y analizar la severidad de las sequías. A diferencia de índices tradicionales como el SPI, que solo consideran la lluvia, el SPEI evalúa el balance hídrico climático calculando la diferencia entre el aporte de agua (precipitación) y la demanda atmosférica (evapotranspiración potencial).
 
