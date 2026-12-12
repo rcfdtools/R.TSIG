@@ -260,13 +260,24 @@ Para calcular el SPI en un sitio específico, se sigue este proceso estadístico
 
 > Una limitación del SPI es que solo usa datos de lluvia y no incluye la temperatura ni la evapotranspiración. Cuando importa cuánto se evapora el agua con el calor, suele usarse un índice relacionado llamado SPEI.
 
-✏️ Utilizando el script [qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py) y para las subzonas hidrográficas (SZH) del IDEAM, calcule los valores del Índice Estandarizado de Precipitación (SPI) y determine cúal es la subzona con el mayor y menor potencián hídrico para embalsamiento y producción de energía hidroeléctrica. Considere escalas temporales de 6 o más meses.
+✏️ Utilizando el script [qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py) y para las [Subzonas Hidrográficas (SZH) del IDEAM](https://www.datos.gov.co/Ambiente-y-Desarrollo-Sostenible/Zonificaci-n-Hidrogr-fica-Colombia/5kjg-nuda), calcule los valores del Índice Estandarizado de Precipitación (SPI) y determine cúales son la subzonas con el mayor y menor potencial hídrico para embalsamiento y producción de energía hidroeléctrica. Considere escalas temporales de 6 o más meses.
 
 
 ## 5. SPEI
 
+El Índice Estandarizado de Precipitación y Evapotranspiración (SPEI) (por sus siglas en inglés, Standardized Precipitation Evapotranspiration Index) es un índice climático y multiescalar utilizado en hidrología para detectar, monitorear y analizar la severidad de las sequías. A diferencia de índices tradicionales como el SPI, que solo consideran la lluvia, el SPEI evalúa el balance hídrico climático calculando la diferencia entre el aporte de agua (precipitación) y la demanda atmosférica (evapotranspiración potencial).
 
+**Características principales**
 
+* Sensibilidad a la temperatura: Al incluir la evapotranspiración potencial (ETP), captura el impacto del calentamiento global y las altas temperaturas sobre la pérdida de agua del suelo y la vegetación.
+* Carácter multiescalar: Puede calcularse en diferentes ventanas de tiempo (desde 1 hasta 48 meses) para evaluar distintos tipos de sequía: Corto plazo (1 a 3 meses): Refleja la humedad del suelo y permite identificar sequías meteorológicas y agrícolas. Largo plazo (12 meses o más): Se relaciona con el caudal de los ríos, el almacenamiento en embalses y la recarga de acuíferos (sequía hidrológica).
+* Estandarización: Sus valores se expresan en desviaciones estándar respecto al promedio histórico de una región, lo que permite comparar la severidad de la sequía entre diferentes climas y épocas del año.
+
+**Interpretación de valores**
+
+Un valor de 0 representa condiciones normales (sin anomalía respecto al promedio histórico). Los valores negativos indican déficit hídrico y los positivos indican superávit.
+
+✏️ Utilizando el script [qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py) y para las [Subzonas Hidrográficas (SZH) del IDEAM](https://www.datos.gov.co/Ambiente-y-Desarrollo-Sostenible/Zonificaci-n-Hidrogr-fica-Colombia/5kjg-nuda), calcule los valores del Índice Estandarizado de Precipitación y Evotranspiración (SPEI) y determine cúales son la subzonas con el mayor y menor potencial hídrico para embalsamiento y producción de energía hidroeléctrica. Considere escalas temporales de 6 o más meses.
 
 
 ## Referencias
@@ -274,6 +285,11 @@ Para calcular el SPI en un sitio específico, se sigue este proceso estadístico
 * https://data.europa.eu/data/datasets/d08cd288-a2c5-4c8d-a621-eedc33fab449?locale=es
 * https://www.ecmwf.int/en/forecasts/dataset/ecmwf-reanalysis-v5
 * [ERA5: How to calculate wind speed and wind direction from u and v components of the wind?](https://confluence.ecmwf.int/pages/viewpage.action?pageId=133262398)
+* https://gmd.copernicus.org/articles/17/7083/2024/
+* https://pypi.org/project/climate-indices/
+* https://pyet.readthedocs.io/en/latest/
+* https://www.nature.com/articles/s41597-025-04896-y
+* https://drought.emergency.copernicus.eu/data/factsheets/factsheet_spi.pdf
 
 
 ##
