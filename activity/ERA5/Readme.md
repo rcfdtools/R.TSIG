@@ -229,8 +229,6 @@ ORDER BY mean ASC;
 
 <div align="center"><img src="graph/QGIS_DataPlotly1.jpg" alt="R.SIGE" width="100%" border="0" /></div>
 
-> 
-
 
 ## 4. Índice Estandarizado de Precipitación (SPI)
 
@@ -260,7 +258,7 @@ Para calcular el SPI en un sitio específico, se sigue este proceso estadístico
 
 > Una limitación del SPI es que solo usa datos de lluvia y no incluye la temperatura ni la evapotranspiración. Cuando importa cuánto se evapora el agua con el calor, suele usarse un índice relacionado llamado SPEI.
 
-✏️ Utilizando el script [qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py) y para las [Subzonas Hidrográficas (SZH) del IDEAM](https://www.datos.gov.co/Ambiente-y-Desarrollo-Sostenible/Zonificaci-n-Hidrogr-fica-Colombia/5kjg-nuda), calcule los valores del Índice Estandarizado de Precipitación (SPI) y determine cúales son la subzonas con el mayor y menor potencial hídrico para embalsamiento y producción de energía hidroeléctrica. Considere escalas temporales de 6 o más meses.
+✏️ Utilizando el script [qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py) y para las [Subzonas Hidrográficas (SZH) del IDEAM](https://www.datos.gov.co/Ambiente-y-Desarrollo-Sostenible/Zonificaci-n-Hidrogr-fica-Colombia/5kjg-nuda), calcule los valores del Índice Estandarizado de Precipitación (SPI) y determine cúales son la subzonas con el mayor y menor potencial hídrico para embalsamiento y producción de energía hidroeléctrica. Considere escalas temporales de 6 o más meses. Archivos .nc con índices calculados en [ERA5](https://github.com/rcfdtools/R.TSIG/tree/main/file/data/ERA5).
 
 
 ## 5. Índice Estandarizado de Precipitación y Evapotranspiración (SPEI)
@@ -277,7 +275,7 @@ El Índice Estandarizado de Precipitación y Evapotranspiración (SPEI) (por sus
 
 Un valor de 0 representa condiciones normales (sin anomalía respecto al promedio histórico). Los valores negativos indican déficit hídrico y los positivos indican superávit.
 
-✏️ Utilizando el script [qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py) y para las [Subzonas Hidrográficas (SZH) del IDEAM](https://www.datos.gov.co/Ambiente-y-Desarrollo-Sostenible/Zonificaci-n-Hidrogr-fica-Colombia/5kjg-nuda), calcule los valores del Índice Estandarizado de Precipitación y Evotranspiración (SPEI) y determine cúales son la subzonas con el mayor y menor potencial hídrico para embalsamiento y producción de energía hidroeléctrica. Considere escalas temporales de 6 o más meses.
+✏️ Utilizando el script [qgis_netcdfstat.py](https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_era5_spi_spei.py) y para las [Subzonas Hidrográficas (SZH) del IDEAM](https://www.datos.gov.co/Ambiente-y-Desarrollo-Sostenible/Zonificaci-n-Hidrogr-fica-Colombia/5kjg-nuda), calcule los valores del Índice Estandarizado de Precipitación y Evotranspiración (SPEI) y determine cúales son la subzonas con el mayor y menor potencial hídrico para embalsamiento y producción de energía hidroeléctrica. Considere escalas temporales de 6 o más meses. Archivos .nc con índices calculados en [ERA5](https://github.com/rcfdtools/R.TSIG/tree/main/file/data/ERA5).
 
 
 ## Referencias
