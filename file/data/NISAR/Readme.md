@@ -1,17 +1,20 @@
 # NISAR
 
+NISAR (NASA-ISRO Synthetic Aperture Radar) is an active Earth-observing radar satellite jointly developed by NASA and the Indian Space Research Organisation (ISRO), launched on July 30, 2025. https://science.nasa.gov/mission/nisar/
+
+
 ## NISAR processing
 
 QGIS
 
-0. From a polygon layer extract the layer extent into a CRS 4326. Processing Toolbox / Layer Tools / Extract Layer Extent
-1. Download two different date datesets in h5 format from https://search.asf.alaska.edu/
-Area of interest / Import file (shapefile)
-Product filters / Science Product: NISAR (GCOV are already the covariance matrix corrected)
-Product filters / Product Configuration: Production
-2. Export frequencyA/HVHV or HHHH in both dates to GeoTIFF images as Older_GCOV.tif and Newer_GCOV.tif
-3. Calculate the differences between two dates with Log-Ratio Calculation in Raster Calculator: (("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1")), save as Difference_GCOV_HVHV.tif
-4. Binarization with Raster Calculator (>2 or >3): if ( "Difference_GCOV_HVHV@1">2,1,0), save as Binary_GCOV_HVHV.tif
+0. From a polygon layer extract the layer extent into a CRS 4326. _Processing Toolbox / Layer Tools / Extract Layer Extent_
+1. Download two different date datasets in h5 format from https://search.asf.alaska.edu/
+* Area of interest / Import file (shapefile)
+* Product filters / Science Product: NISAR (GCOV are already the covariance matrix corrected)
+* Product filters / Product Configuration: Production
+2. Export frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
+3. Calculate the differences between two dates with Log-Ratio Calculation in Raster Calculator: _(("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1"))_, save as _Difference_GCOV_HVHV.tif_
+4. Binarization with Raster Calculator (>2 or >3): _if("Difference_GCOV_HVHV@1">2,1,0)_, save as _Binary_GCOV_HVHV.tif_
 
 
 ## Choose the Right GCOV Subdataset
@@ -26,9 +29,7 @@ GCOV files contain covariance matrix elements inside science/LSAR/GCOV/grids/fre
 
 GCOV rasters often have 0 or NaN values around the image borders (layover/shadow masks or swath edges). Dividing by 0 or taking log10(0) will produce inf or -inf pixels that break your color stretch.
 
-Clean Expression: To prevent division-by-zero errors directly inside the Raster Calculator, mask out zero or negative pixels using a conditional multiplier: 
-
-(("Newer_GCOV@1" > 0) AND ("Older_GCOV@1" > 0)) * (10 * log10("Newer_GCOV@1" / "Older_GCOV@1"))
+Clean Expression: To prevent division-by-zero errors directly inside the Raster Calculator, mask out zero or negative pixels using a conditional multiplier: _(("Newer_GCOV@1" > 0) AND ("Older_GCOV@1" > 0)) * (10 * log10("Newer_GCOV@1" / "Older_GCOV@1"))_
 
 
 ## Interpret and Style the Output
@@ -40,7 +41,10 @@ Clean Expression: To prevent division-by-zero errors directly inside the Raster 
 
 ## References
 
+* https://www.earthdata.nasa.gov/es/learn/trainings/nisar-nuevas-observaciones-de-radar-para-aplicaciones-terrestres
+* https://www.earthdata.nasa.gov/learn/trainings/harnessing-nisar-next-generation-radar-observations-earth-applications
 * Why NISAR is the Most Important Earth Observation Mission Ever https://www.youtube.com/watch?v=QTIr9Qv3wEo
 * How Radar Satellites See through Clouds (Synthetic Aperture Radar Explained) https://www.youtube.com/watch?v=zMsCyEAOrh0
 * https://www.earthdata.nasa.gov/learn/tutorials/work-nisar-sample-data
 * https://nisar-docs.asf.alaska.edu/using-qgis/
+* https://bhoonidhi.nrsc.gov.in/
