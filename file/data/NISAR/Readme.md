@@ -3,9 +3,7 @@
 NISAR (NASA-ISRO Synthetic Aperture Radar) is an active Earth-observing radar satellite jointly developed by NASA and the Indian Space Research Organisation (ISRO), launched on July 30, 2025. https://science.nasa.gov/mission/nisar/
 
 
-## NISAR processing
-
-QGIS
+## NISAR processing in QGIS
 
 0. From a polygon layer extract the layer extent into a CRS 4326. _Processing Toolbox / Layer Tools / Extract Layer Extent_
 1. Download two or multiple different date datasets in h5 format from https://search.asf.alaska.edu/
@@ -16,8 +14,21 @@ QGIS
 
 
 2. Clip the .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py or export and clip manually the frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
-5. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator: _(("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1"))_, save as _Difference_GCOV_HVHV.tif_
-4. Binarization with Raster Calculator (>2 or >3): _if("Difference_GCOV_HVHV@1" >= 3 OR "Difference_GCOV_HVHV@1" <= -3, 1, 0)_, save as _Binary_GCOV_HVHV.tif_
+5. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator and save as _NISAR_GCOV_HVHV_Clip_Difference.tif_:
+
+General expression: _(("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1"))_
+
+Sample: _(("NISAR_GCOV_HHHH_20261204_Clip@1"> 0) AND ("NISAR_GCOV_HHHH_20260619_Clip@1" > 0)) * (10 * log10("NISAR_GCOV_HHHH_20261204_Clip@1"/"NISAR_GCOV_HHHH_20260619_Clip@1"))_
+
+4. Binarization with Raster Calculator (>2 or >3 or user value):
+
+Binary: _if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3 OR "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, 1, 0)_, save as _NISAR_GCOV_HVHV_Clip_Binary.tif_
+
+Binary signed: _if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, -1, 0))_, save as _NISAR_GCOV_HVHV_Clip_Binary_Signed.tif_ 
+
+5. With _Raster Analysis / Raster Layer Unique Values Report_, get the pixel count for the binary and the signed binary raster
+
+> Complementary: changes between dates can be also be performed through a raster composite with _GDAL / Raster Miscellaneous / Buil Virtual Raster_ (Place each input file into a separated band).
 
 
 ## Choose the Right GCOV Subdataset
