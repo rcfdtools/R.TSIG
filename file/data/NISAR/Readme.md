@@ -21,7 +21,7 @@ General expression: _(("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) *
 
 Sample: _(("NISAR_GCOV_HHHH_20261204_Clip@1"> 0) AND ("NISAR_GCOV_HHHH_20260619_Clip@1" > 0)) * (10 * log10("NISAR_GCOV_HHHH_20261204_Clip@1"/"NISAR_GCOV_HHHH_20260619_Clip@1"))_
 
-4. Binarization with Raster Calculator (>2 or >3 or user value):
+4. Binarization with Raster Calculator (>2 or >3 or user value)
 
 Binary: _if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3 OR "NISAR_GCOV_HVHV_Clip_Difference@1" <= -3, 1, 0)_, save as _NISAR_GCOV_HVHV_Clip_Binary.tif_
 
