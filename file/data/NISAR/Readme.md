@@ -8,14 +8,15 @@ NISAR (NASA-ISRO Synthetic Aperture Radar) is an active Earth-observing radar sa
 QGIS
 
 0. From a polygon layer extract the layer extent into a CRS 4326. _Processing Toolbox / Layer Tools / Extract Layer Extent_
-1. Download two different date datasets in h5 format from https://search.asf.alaska.edu/
+1. Download two or multiple different date datasets in h5 format from https://search.asf.alaska.edu/
 
 * Area of interest / Import file (shapefile)
 * Product filters / Science Product: NISAR (GCOV are already the covariance matrix corrected)
 * Product filters / Product Configuration: Production
 
-2. Export frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
-3. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator: _(("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1"))_, save as _Difference_GCOV_HVHV.tif_
+
+2. Clip the .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py or export and clip manually the frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
+5. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator: _(("Newer_GCOV_HVHV@1" > 0) AND ("Older_GCOV_HVHV@1" > 0)) * (10 * log10("Newer_GCOV_HVHV@1" / "Older_GCOV_HVHV@1"))_, save as _Difference_GCOV_HVHV.tif_
 4. Binarization with Raster Calculator (>2 or >3): _if("Difference_GCOV_HVHV@1" >= 3 OR "Difference_GCOV_HVHV@1" <= -3, 1, 0)_, save as _Binary_GCOV_HVHV.tif_
 
 
