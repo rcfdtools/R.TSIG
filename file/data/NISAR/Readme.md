@@ -5,13 +5,14 @@ NISAR (NASA-ISRO Synthetic Aperture Radar) is an active Earth-observing radar sa
 
 ## NISAR processing in QGIS
 
+Sample: [Laguna de Fúquene - Colombia - South America]()
+
 0. From a polygon layer extract the layer extent into a CRS 4326. _Processing Toolbox / Layer Tools / Extract Layer Extent_
 1. Download two or multiple different date datasets in h5 format from https://search.asf.alaska.edu/
 
 * Area of interest / Import file (shapefile)
 * Product filters / Science Product: NISAR (GCOV are already the covariance matrix corrected)
 * Product filters / Product Configuration: Production
-
 
 2. Clip the .n5 files to a specific limit with https://github.com/rcfdtools/R.HydroTools/blob/main/file/src/python_nisar_clip.py or export and clip manually the frequencyA/HVHV or HHHH in both dates to GeoTIFF images as _Older_GCOV_HVHV.tif_ and _Newer_GCOV_HVHV.tif_
 5. Calculate the differences between two dates with Log-Ratio Calculation (converting to decibels) in Raster Calculator and save as _NISAR_GCOV_HVHV_Clip_Difference.tif_:
