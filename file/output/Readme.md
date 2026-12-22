@@ -1,4 +1,6 @@
-# Directorio de salida de geoprocesos automatizados
+<div align="center"><img alt="rcfdtools" src="https://github.com/rcfdtools/rcfdtools/blob/main/file/graph/rcfdtools.svg" width="260px"></div>
+
+# Directorio de salida de geo-procesos automatizados
 
 `\output`: carpeta de salida de las operaciones espaciales realizada mediante scripts en Python u otros lenguajes. 
 

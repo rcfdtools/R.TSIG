@@ -1,3 +1,5 @@
+<div align="center"><img alt="rcfdtools" src="https://github.com/rcfdtools/rcfdtools/blob/main/file/graph/rcfdtools.svg" width="260px"></div>
+
 # Base de datos espacial, Geodatabase - GDB
 
 `\gdb`: carpeta para el almacenamiento de las bases de datos espaciales o Geodatabase. Almacenar en este contenedor, archivos tipo .mdb, GDB File, Spatialite, Oracle y demás asociados.
