@@ -8,7 +8,13 @@ NISAR (NASA-ISRO Synthetic Aperture Radar) is an active Earth-observing radar sa
 
 ## NISAR processing in QGIS
 
-📦Sample: [Laguna de Fúquene - Colombia - South America](https://github.com/rcfdtools/R.TSIG/blob/main/file/data/NISAR/LagunaFuqueneColombia/LagunaFuqueneColombia.zip) from _NISAR_L2_PR_GCOV_023_083_D_086_4005_DHDH_A_20260619T232055_20260619T232129_P05023_N_F_J_001.n5_ and _NISAR_L2_PR_GCOV_037_083_D_086_4005_DHDH_A_20261204T232053_20261204T232129_P05036_N_F_J_001.n5_.
+📦Sample: [Laguna de Fúquene - Colombia - South America](https://github.com/rcfdtools/R.TSIG/blob/main/file/data/NISAR/LagunaFuqueneColombia/LagunaFuqueneColombia.zip)
+
+Dataset used in sample:
+* NISAR_L2_PR_GCOV_023_083_D_086_4005_DHDH_A_20260619T232055_20260619T232129_P05023_N_F_J_001.n5
+* NISAR_L2_PR_GCOV_037_083_D_086_4005_DHDH_A_20261204T232053_20261204T232129_P05036_N_F_J_001.n5
+* NISAR_L2_PR_GUNW_033_083_D_086_034_2000_SH_20261017T232051_20261017T232129_20261029T232051_20261029T232129_P05036_N_F_J_001.h5
+* NISAR_L2_PR_GUNW_037_083_D_086_038_4000_SH_20261204T232053_20261204T232129_20261216T232054_20261216T232131_P05036_N_F_J_001
 
 0. From a polygon layer extract the layer extent into a CRS 4326. _Processing Toolbox / Layer Tools / Extract Layer Extent_
 1. Download two or multiple different date datasets in h5 format from https://search.asf.alaska.edu/
@@ -33,6 +39,13 @@ Binary signed: _if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_
 5. With _Raster Analysis / Raster Layer Unique Values Report_, get the pixel count for the binary and the signed binary raster
 
 > Complementary: changes between dates can be also be performed through a raster composite with _GDAL / Raster Miscellaneous / Buil Virtual Raster_ (Place each input file into a separated band).
+
+Water bodies bondaries also can be interpreted with the NISAR GUNW UnwrappedInterferogram HH Connected Components:
+
+1. _GDAL / Raster Analysis / Sieve_ (Threshold: 50), for e.g.NISAR_GUNW_unwrappedInterferogram_HH_connectedComponents_20261017_clip.tif
+2. _GDAL / Raster Conversion / Polygonize (raster to vector)_ for the Sieve raster map
+3. _Vector Geometry / Simplify (Distance Douglas-Peucker: 80 meters or the raster resolution)_ the polygon vector layer
+4. _Vector Geometry / Smooth (Iterations: 10, Offset: 0.25, Maximum node angle: 180)_ the simplified polygon layer
 
 
 ## Choose the Right GCOV Subdataset
