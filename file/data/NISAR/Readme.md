@@ -40,7 +40,7 @@ Binary signed: _if("NISAR_GCOV_HVHV_Clip_Difference@1" >= 3, 1, if( "NISAR_GCOV_
 
 > Complementary: changes between dates can be also be performed through a raster composite with _GDAL / Raster Miscellaneous / Buil Virtual Raster_ (Place each input file into a separated band).
 
-Water bodies bondaries also can be interpreted with the NISAR GUNW UnwrappedInterferogram HH Connected Components:
+Water bodies bondaries also can be interpreted from the NISAR GUNW Unwrapped Interferogram HH Connected Components:
 
 1. _GDAL / Raster Analysis / Sieve_ (Threshold: 50), for e.g.NISAR_GUNW_unwrappedInterferogram_HH_connectedComponents_20261017_clip.tif
 2. _GDAL / Raster Conversion / Polygonize (raster to vector)_ for the Sieve raster map
